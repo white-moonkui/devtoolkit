@@ -1,0 +1,44 @@
+{
+    "name": "@devtoolkit/cli",
+    "version": "2.0.0",
+    "description": "DevToolkit 2.0 - Modern developer toolkit with mature GitHub tools integration",
+    "main": "src/cli.js",
+    "bin": {
+        "devtoolkit": "./bin/devtoolkit.js"
+    },
+    "type": "commonjs",
+    "engines": {
+        "node": ">=18"
+    },
+    "scripts": {
+        "start": "node bin/devtoolkit.js",
+        "test": "jest",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix"
+    },
+    "dependencies": {
+        "commander": "^12.0.0",
+        "cosmiconfig": "^9.0.0",
+        "execa": "^8.0.0",
+        "simple-git": "^3.22.0",
+        "ora": "^8.0.0",
+        "chalk": "^4.1.2",
+        "debug": "^4.3.0",
+        "glob": "^10.3.0",
+        "js-yaml": "^4.1.0"
+    },
+    "devDependencies": {
+        "jest": "^29.7.0",
+        "eslint": "^9.0.0"
+    },
+    "keywords": [
+        "cli",
+        "developer-tools",
+        "testing",
+        "linting",
+        "security",
+        "ai"
+    ],
+    "author": "DevToolkit Team",
+    "license": "MIT"
+}

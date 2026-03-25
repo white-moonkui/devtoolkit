@@ -1,0 +1,24 @@
+[
+  {
+    "id": "evo_20260325162248_jp0k",
+    "type": "test",
+    "category": "test_assert",
+    "summary": "Test error message",
+    "error": {
+      "message": "Test error message",
+      "file": "",
+      "line": ""
+    },
+    "solution": {
+      "description": "",
+      "verified": false
+    },
+    "metadata": {
+      "frequency": 1,
+      "status": "new",
+      "reviewed": true,
+      "timestamp": "2026-03-25T16:22:48.471Z",
+      "project": "devtoolkit-node"
+    }
+  }
+]
