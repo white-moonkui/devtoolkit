@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=45"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "devtoolkit"
+version = "1.0.0"
+description = "AI辅助开发工具包"
+requires-python = ">=3.8"
+
+[project.scripts]
+devtoolkit = "devtoolkit.cli:main"

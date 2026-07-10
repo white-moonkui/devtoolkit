@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+*.egg
+
+# DevToolkit local state
+.devtoolkit/snapshots/
+.devtoolkit/coordinator/
+.devtoolkit/permissions/
+.devtoolkit/tasks/
+.devtoolkit/evolution.json
+.devtoolkit/evolution_compact.json
+.devtoolkit/test_plan.json
+.devtoolkit/config.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Project specific
+dev-progress/

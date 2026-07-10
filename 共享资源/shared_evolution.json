@@ -1,0 +1,142 @@
+[
+  {
+    "id": "exp_007",
+    "category": "devtoolkit违规",
+    "summary": "未启动devtoolkit就开始编写代码",
+    "problem": "在未确认devtoolkit工具箱运行状态的情况下，直接开始编写代码knowledge-management.html，违反了'devtoolkit未运行不准写代码'的强制规则",
+    "solution": "1) 每次开发前必须运行 python devtoolkit/test_health.py 确认工具箱正常 2) 使用devtoolkit的质量门禁功能 3) 完成后必须汇报devtoolkit运行结果",
+    "keywords": ["devtoolkit", "质量门禁", "开发规范"],
+    "timestamp": "2026-03-06T07:00:00.000Z",
+    "project": "logging-study-platform-1"
+  },
+  {
+    "id": "exp_008",
+    "category": "devtoolkit误报",
+    "summary": "声称devtoolkit工作正常但实际未验证",
+    "problem": "在未实际运行devtoolkit验证的情况下，回复用户说devtoolkit已存在且工作正常，误导用户以为工具箱已在运行",
+    "solution": "1) 必须实际运行 python devtoolkit/test_health.py 获取验证结果 2) 检查配置文件是否正确设置 3) 确认共享文件路径是否有效",
+    "keywords": ["devtoolkit", "验证", "误报"],
+    "timestamp": "2026-03-06T07:05:00.000Z",
+    "project": "logging-study-platform-1"
+  },
+  {
+    "id": "exp_009",
+    "category": "致命操作失误",
+    "summary": "错误使用delete参数导致文件被删除",
+    "problem": "在使用edit工具时，错误地使用了delete:true参数，导致整个knowledge-management.html文件被删除，这是致命的操作失误",
+    "solution": "1) 永远不要使用delete:true参数 2) 编辑前先备份 3) 使用前仔细检查参数 4) 重要文件修改前先读取确认",
+    "keywords": ["edit工具", "delete参数", "文件删除", "致命错误"],
+    "timestamp": "2026-03-06T07:10:00.000Z",
+    "project": "logging-study-platform-1"
+  },
+  {
+    "id": "exp_010",
+    "category": "代码质量缺陷",
+    "summary": "knowledge-management.html存在多个运行时错误",
+    "problem": "1) showLoadingState函数未定义就被调用 2) loadKnowledge函数无超时保护 3) API请求无错误处理",
+    "solution": "1) 定义showLoadingState函数 2) 添加AbortSignal.timeout(5000)超时保护 3) 添加完整的try-catch错误处理 4) 添加isLoading锁防止重复请求",
+    "keywords": ["JavaScript", "错误处理", "超时保护", "代码质量"],
+    "timestamp": "2026-03-06T07:15:00.000Z",
+    "project": "logging-study-platform-1"
+  },
+  {
+    "id": "exp_011",
+    "category": "edit工具问题",
+    "summary": "edit工具导致代码混乱产生大量重复函数",
+    "problem": "使用edit工具对knowledge-management.html进行多次小范围编辑时，每次编辑都产生新的重复代码片段，导致文件从正常状态变成包含33个重复函数定义的混乱状态",
+    "solution": "1) 永远不要直接编辑已损坏的文件 2) 应该从备份恢复后再操作 3) 对于复杂修复应该一次性大范围替换 4) edit工具不适合修复其他edit产生的错误",
+    "keywords": ["edit工具", "代码混乱", "重复函数", "备份恢复"],
+    "timestamp": "2026-03-06T07:30:00.000Z",
+    "project": "logging-study-platform-1"
+  },
+  {
+  },
+  {
+    "id": "exp_006",
+    "category": "typescript",
+    "summary": "LLMService.ts 和 LLMAgent.ts 有多个编译错误",
+    "problem": "LLMService.ts 和 LLMAgent.ts 有多个编译错误",
+    "solution": "1) 修复导入路径 2) 添加类型注解 3) 添加 content 字段 4) 添加 any 类型注解",
+    "keywords": [],
+    "timestamp": "2026-02-23T10:50:00.000Z",
+    "project": "auto-evolution:agent-swarm"
+  },
+  {
+    "id": "exp_005",
+    "category": "llm",
+    "summary": "代理需要 LLM 驱动来实现智能决策",
+    "problem": "代理需要 LLM 驱动来实现智能决策",
+    "solution": "创建 LLMService 支持 OpenAI/Anthropic/Ollama",
+    "keywords": [],
+    "timestamp": "2026-02-23T10:45:00.000Z",
+    "project": "auto-evolution:agent-swarm"
+  },
+  {
+    "id": "exp_004",
+    "category": "plugins",
+    "summary": "需要支持动态加载外部工具",
+    "problem": "需要支持动态加载外部工具",
+    "solution": "创建 PluginManager，支持插件生命周期管理",
+    "keywords": [],
+    "timestamp": "2026-02-23T10:40:00.000Z",
+    "project": "auto-evolution:agent-swarm"
+  },
+  {
+    "id": "exp_003",
+    "category": "config",
+    "summary": "需要从外部文件加载 Swarm 配置",
+    "problem": "需要从外部文件加载 Swarm 配置",
+    "solution": "创建 ConfigLoader 支持 JSON/JS/TS 格式",
+    "keywords": [],
+    "timestamp": "2026-02-23T10:30:00.000Z",
+    "project": "auto-evolution:agent-swarm"
+  },
+  {
+    "id": "exp_002",
+    "category": "tools",
+    "summary": "代理需要可调用的工具来执行实际操作",
+    "problem": "代理需要可调用的工具来执行实际操作",
+    "solution": "创建 BaseTool, FileTool, BashTool, GrepTool",
+    "keywords": [],
+    "timestamp": "2026-02-23T10:15:00.000Z",
+    "project": "auto-evolution:agent-swarm"
+  },
+  {
+    "id": "exp_001",
+    "category": "architecture",
+    "summary": "创建多代理编排系统的核心组件",
+    "problem": "创建多代理编排系统的核心组件",
+    "solution": "创建 Engine, EventBus, Executor, Memory",
+    "keywords": [],
+    "timestamp": "2026-02-23T10:00:00.000Z",
+    "project": "auto-evolution:agent-swarm"
+  },
+  {
+    "id": "exp_012",
+    "category": "edit工具问题",
+    "summary": "edit工具连续使用导致hash mismatch和代码混乱",
+    "problem": "连续使用edit工具编辑同一文件时，出现hash mismatch错误，位置标记LINE#ID与实际内容不匹配，导致产生重复代码和代码混乱",
+    "solution": "规则：1) 每次edit后必须重新read文件获取新锚点 2) 优先使用一次性大范围替换 3) 文件损坏严重时使用write工具重写 4) 禁止连续多次小范围edit",
+    "keywords": ["edit工具", "hash mismatch", "LINE#ID", "代码混乱", "使用规则"],
+    "timestamp": "2026-03-06T07:40:00.000Z",
+    "project": "logging-study-platform-1"
+  }
+  },
+  {
+    "id": "exp_013",
+    "category": "数据库超时",
+    "summary": "API请求超时：learningcategories和learningpages查询缓冲超时",
+    "problem": "所有learning相关API都返回buffering timed out错误，原因是内存数据库查询未返回结果，导致前端页面为空。超时时间为10秒。",
+    "solution": "1) 确认内存数据库已正确连接 2) 重新导入分类数据 3) 检查API路由是否正确注册 4) 查看服务器日志确认数据库操作状态",
+    "keywords": ["数据库", "超时", "内存数据库", "API超时", "buffering timeout"],
+    "timestamp": "2026-03-09T11:51:00.000Z",
+    "project": "logging-study-platform-1"
+  },
+  {
+    "id": "exp_014",
+    "category": "前端显示问题",
+    "summary": "动态页面管理页面显示为空，无分类和页面内容",
+    "problem": "访问http://localhost:3000/learning-pages时，页面没有任何分类树和页面卡片，所有API调用都返回超时错误。"
+  }
+]
+]

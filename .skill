@@ -1,0 +1,117 @@
+---
+category: debugging
+description: DevToolkit 问题排查和修复经验，包括 oneliner 格式、路径问题、环境配置等
+---
+
+# DevToolkit 问题修复 Skill
+
+## 快速修复命令
+
+### 1. 创建虚拟环境（解决大部分环境问题）
+```bash
+cd 项目目录
+python -m venv venv
+venv\Scripts\activate
+python -m pip install --upgrade pip
+```
+
+### 2. 修复共享文件格式（如果 oneliner 失败）
+```bash
+# 转换 oneliner 为标准 JSON
+python -c "
+import json
+with open('共享资源/shared_evolution.json', 'r', encoding='utf-8') as f:
+    content = f.read()
+# 去除前缀、转换格式、保存
+"
+```
+
+### 3. 修复配置文件格式
+编辑 `.devtoolkit/config`：
+```bash
+# 删除所有 #XX| 前缀
+# 只保留：
+SHARED_EVO_PATH=你的路径
+
+AUTO_SYNC=true
+AUTO_SYNC_ON_GIT=true
+```
+
+### 4. 修复路径问题（子目录运行）
+修改 `__main__.py`：
+```python
+# 添加这3行到文件开头
+SCRIPT_DIR = Path(__file__).parent
+PROJECT_ROOT = SCRIPT_DIR.parent
+os.chdir(PROJECT_ROOT)
+```
+
+修改 `test_health.py`：
+```python
+# 添加这3行
+SCRIPT_DIR = Path(__file__).parent
+PROJECT_ROOT = SCRIPT_DIR.parent
+os.chdir(PROJECT_ROOT)
+```
+
+### 5. 清理 REPL 缓存
+```bash
+del %APPDATA%\Python\Python313\pyrepl_history*
+```
+
+### 6. 验证修复
+```bash
+cd 项目目录/devtoolkit
+python test_health.py
+```
+
+---
+
+## 常见问题速查
+
+| 问题 | 错误 | 解决方案 |
+|-----|------|---------|
+| oneliner 格式 | 加载 0 条 | 转换为标准 JSON |
+| 配置文件错误 | 文件路径不对 | 删除 #XX| 前缀 |
+| 子目录运行 | 路径错误 | 添加路径切换代码 |
+| Bash 工具 | uv_spawn cmd.exe | 创建虚拟环境 |
+| REPL 错误 | WinError 123 | 清理缓存，切换终端 |
+
+---
+
+## 配置模板
+
+**`.devtoolkit/config`**：
+```bash
+# DevToolkit 配置
+SHARED_EVO_PATH=绝对路径
+
+AUTO_SYNC=true
+AUTO_SYNC_ON_GIT=true
+```
+
+**`__main__.py`**：
+```python
+import os
+from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).parent
+PROJECT_ROOT = SCRIPT_DIR.parent
+os.chdir(PROJECT_ROOT)
+```
+
+---
+
+## 检查清单
+
+修复后运行 `python test_health.py`，确认输出包含：
+- ✓ 版本
+- ✓ 共享文件存在
+- ✓ 共享文件格式正确
+- ✓ 加载成功 N 条
+
+---
+
+## 完整文档
+
+详细说明见：`devtoolkit/docs/DevToolkit问题排查.md`
